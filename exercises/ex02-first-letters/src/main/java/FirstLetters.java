@@ -24,8 +24,14 @@ public class FirstLetters {
      * @param words a non-empty string of words separated by single spaces
      * @return the first character of each word, concatenated
      */
+
     public static String firstLetters(String words) {
-        // TODO: complete
-        return "";
+        StringBuilder sb = new StringBuilder();
+        String[] all_words = words.split(" ");
+        for (int i = 0; i < all_words.length; i ++){
+            sb.append(all_words[i].charAt(0));
+        }
+        String s = sb.toString();
+        return (s);
     }
 }
