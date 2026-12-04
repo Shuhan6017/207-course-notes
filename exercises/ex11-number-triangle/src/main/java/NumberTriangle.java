@@ -2,6 +2,7 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Arrays;
 
 /**
  * Exercise (Chapter: APIs, JSON, and Files) — reading data from a file into objects.
@@ -109,7 +110,18 @@ public class NumberTriangle {
     //       value of wherever you ended up. An empty path means "stay here".
     //       Hint: String#charAt(int) and String#length() are all you need for the
     //       iterative version; a recursive version can use String#substring(1).
-    return 0;
+    NumberTriangle holder = new NumberTriangle(this.getRoot());
+    for (int i = 0; i < path.length(); i ++){
+        char c = path.charAt(i);
+        if (c == 'l'){
+            holder = this.left;
+        }
+        if (c == 'r'){
+            holder = this.right;
+        }
+
+    }
+    return holder.getRoot();
   }
 
   /**
@@ -179,15 +191,39 @@ public class NumberTriangle {
 
       // Remove this line when you are done; it is here so that the starter code
       // prints the contents of the file when you run it.
-      System.out.println(line);
+        System.out.println(line);
+        String[] arr = line.split(" ");
+        int[] nums = new int[arr.length];
+        for (int i = 0; i < arr.length; i++) {
+            nums[i] = Integer.parseInt(arr[i]);
+        }
+        System.out.println(Arrays.toString(nums));
+
 
       // TODO: process the line. Splitting it on spaces gives you the numbers in
       //       this row; make a NumberTriangle for each one, then wire this row up
       //       as the children of the previous row. Remember the aliasing: the
       //       right child of one node is the left child of the next node over.
 
+        // this is only happening once
+        top = new NumberTriangle(nums[0]);
+
+
+        NumberTriangle left = new NumberTriangle(nums[0]);
+        top.setLeft(left);
+        for (int i = 1; i < line.length(); i++){
+            NumberTriangle right = new NumberTriangle(nums[i]);
+            top = top.left
+        }
+
+        top.setLeft(left);
+        top.setRight(right);
+        top = left;
+
       // read the next line
       line = br.readLine();
+
+
     }
     br.close();
     return top;
