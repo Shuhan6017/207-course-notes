@@ -59,13 +59,11 @@ public class Point {
   public boolean equals(Object o) {
     // TODO: check that o is a Point (use `instanceof`), cast it, and compare
     //       the x and y fields.
-    if (o instanceof Point){
-        Point other = (Point) o;
-        if (other.getX() == this.getX() && other.getY() == this.getY()){
-            return true;
-        }
+    if (!(o instanceof Point)) {
+      return false;
     }
-    return false;
+    Point other = (Point) o;
+    return other.getX() == this.getX() && other.getY() == this.getY();
   }
 
   /**

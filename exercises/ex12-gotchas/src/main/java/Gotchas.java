@@ -43,16 +43,15 @@ public class Gotchas {
   public static int[][] deepCopy(int[][] grid) {
     // TODO: build a new outer array and copy EACH inner array too, so that
     //       nothing is shared with `grid`.
-    int[][] new_grid = new int[grid.length][grid[0].length];
-    for (int i = 0; i < grid.length; i++){
-        int[] row = new int[grid[0].length];
-        for (int j = 0; j < grid[0].length; j++){
+    int[][] newGrid = new int[grid.length][];
+    for (int i = 0; i < grid.length; i++) {
+      int[] row = new int[grid[i].length];
+      for (int j = 0; j < grid[i].length; j++) {
         row[j] = grid[i][j];
-        }
-        new_grid[i] = row;
+      }
+      newGrid[i] = row;
     }
-
-    return new_grid;
+    return newGrid;
   }
 
   /**

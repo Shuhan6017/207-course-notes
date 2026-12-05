@@ -1,6 +1,5 @@
-import java.util.Arrays;
-import java.util.Collections;
 import java.util.Iterator;
+import java.util.NoSuchElementException;
 
 /**
  * Exercise (Chapter 7: Collections) — making a class {@code Iterable}.
@@ -42,8 +41,29 @@ public class Week implements Iterable<String> {
     //         - next() returns the next day and advances, or throws
     //           java.util.NoSuchElementException if none remain.
     //       Replace the empty iterator below with an instance of your class.
+    return new DayIterator();
+  }
 
-    return Arrays.asList(this.days).iterator();
+  /** Steps through the days array one day at a time, starting at Sunday. */
+  private class DayIterator implements Iterator<String> {
+
+    /** The index of the day that next() will return. */
+    private int index = 0;
+
+    @Override
+    public boolean hasNext() {
+      return index < days.length;
+    }
+
+    @Override
+    public String next() {
+      if (!hasNext()) {
+        throw new NoSuchElementException();
+      }
+      String day = days[index];
+      index++;
+      return day;
+    }
   }
 
   /** Prints each day of the week, one per line. */
