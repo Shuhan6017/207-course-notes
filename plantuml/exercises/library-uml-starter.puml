@@ -30,12 +30,10 @@ abstract class Item {
 ' TODO: add boxes for Book and DVD. What differs between them — a whole class,
 '       or just the value of a loan-period field?
 class Book{
-- int CatalogueNum
 + int maxborrow
 }
 
 class DVD{
-- int CatalogueNum
 + int maxborrow
 }
 ' TODO: reference-only items cannot be borrowed at all. Decide how to say that
@@ -61,8 +59,7 @@ class Member{
 }
 
 class Librarian{
-+ addItem(item: Borrowable)
-+ addItem(item: Reference)
++ addItem(item: Item)
 + waive(member: Member)
 
 }
@@ -71,6 +68,10 @@ class ReferenceItem
 
 ' TODO: add whatever represents a hold, and connect it to the classes that need
 '       to know about it.
+class Hold{
+- placedOn : LocalDate
+}
+
 Item <|-- Book
 Item <|-- DVD
 Human <|-- Librarian
@@ -80,5 +81,7 @@ Borrowable <|.. DVD
 Item <|-- ReferenceItem
 
 ' TODO: add the arrows between all of your types.
+Member "1" --> "*" Hold : has
+Hold "*" --> "1" Borrowable : on
 
 @enduml
